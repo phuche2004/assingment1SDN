@@ -1,0 +1,238 @@
+{
+    "users": [
+        {
+            "_id": {
+                "$oid": "65a000000000000000000001"
+            },
+            "name": "Phuc He Owner",
+            "email": "phuche2004p@gmail.com",
+            "password": "$2b$10$8QZ2AQmSsMfU7mNS.0wRgOSPAnUl8oGhfGBsS8mEKjg6SjdyX8z5u",
+            "role": "owner",
+            "phone": "0909000001",
+            "address": "123 Owner St, District 1, HCMC",
+            "status": "active",
+            "createdAt": {
+                "$date": "2024-01-01T00:00:00.000Z"
+            },
+            "updatedAt": {
+                "$date": "2024-01-01T00:00:00.000Z"
+            }
+        },
+        {
+            "_id": {
+                "$oid": "65a000000000000000000002"
+            },
+            "name": "Nguyen Van A (Renter)",
+            "email": "renter_a@example.com",
+            "password": "$2b$10$8QZ2AQmSsMfU7mNS.0wRgOSPAnUl8oGhfGBsS8mEKjg6SjdyX8z5u",
+            "role": "customer",
+            "phone": "0909000002",
+            "address": "456 Le Loi, District 1, HCMC",
+            "status": "active",
+            "createdAt": {
+                "$date": "2024-01-02T00:00:00.000Z"
+            },
+            "updatedAt": {
+                "$date": "2024-01-02T00:00:00.000Z"
+            }
+        },
+        {
+            "_id": {
+                "$oid": "65a000000000000000000006"
+            },
+            "name": "Tran Thi B (Renter)",
+            "email": "renter_b@example.com",
+            "password": "$2b$10$8QZ2AQmSsMfU7mNS.0wRgOSPAnUl8oGhfGBsS8mEKjg6SjdyX8z5u",
+            "role": "customer",
+            "phone": "0909000003",
+            "address": "789 Nguyen Hue, District 1, HCMC",
+            "status": "active",
+            "createdAt": {
+                "$date": "2024-01-05T00:00:00.000Z"
+            },
+            "updatedAt": {
+                "$date": "2024-01-05T00:00:00.000Z"
+            }
+        }
+    ],
+    "cars": [
+        {
+            "_id": {
+                "$oid": "65a000000000000000000003"
+            },
+            "ownerId": "65a000000000000000000001",
+            "brand": "Toyota",
+            "model": "Camry 2.5Q",
+            "licensePlate": "51G-123.45",
+            "pricePerDay": 1200000,
+            "status": "available",
+            "location": "District 1, HCMC",
+            "createdAt": {
+                "$date": "2024-01-10T00:00:00.000Z"
+            },
+            "updatedAt": {
+                "$date": "2024-01-10T00:00:00.000Z"
+            }
+        },
+        {
+            "_id": {
+                "$oid": "65a000000000000000000007"
+            },
+            "ownerId": "65a000000000000000000001",
+            "brand": "Honda",
+            "model": "Civic RS",
+            "licensePlate": "51H-678.90",
+            "pricePerDay": 900000,
+            "status": "rented",
+            "location": "District 3, HCMC",
+            "createdAt": {
+                "$date": "2024-01-12T00:00:00.000Z"
+            },
+            "updatedAt": {
+                "$date": "2024-01-12T00:00:00.000Z"
+            }
+        },
+        {
+            "_id": {
+                "$oid": "65a000000000000000000008"
+            },
+            "ownerId": "65a000000000000000000001",
+            "brand": "Mazda",
+            "model": "CX-5 Premium",
+            "licensePlate": "51K-555.55",
+            "pricePerDay": 1100000,
+            "status": "available",
+            "location": "District 7, HCMC",
+            "createdAt": {
+                "$date": "2024-01-15T00:00:00.000Z"
+            },
+            "updatedAt": {
+                "$date": "2024-01-15T00:00:00.000Z"
+            }
+        }
+    ],
+    "bookings": [
+        {
+            "_id": {
+                "$oid": "65a000000000000000000004"
+            },
+            "userId": {
+                "$oid": "65a000000000000000000002"
+            },
+            "carId": {
+                "$oid": "65a000000000000000000003"
+            },
+            "startDate": {
+                "$date": "2024-02-01T00:00:00.000Z"
+            },
+            "endDate": {
+                "$date": "2024-02-03T00:00:00.000Z"
+            },
+            "totalPrice": 2400000,
+            "status": "confirmed"
+        },
+        {
+            "_id": {
+                "$oid": "65a000000000000000000009"
+            },
+            "userId": {
+                "$oid": "65a000000000000000000006"
+            },
+            "carId": {
+                "$oid": "65a000000000000000000007"
+            },
+            "startDate": {
+                "$date": "2024-02-05T00:00:00.000Z"
+            },
+            "endDate": {
+                "$date": "2024-02-07T00:00:00.000Z"
+            },
+            "totalPrice": 1800000,
+            "status": "pending"
+        },
+        {
+            "_id": {
+                "$oid": "65a000000000000000000010"
+            },
+            "userId": {
+                "$oid": "65a000000000000000000002"
+            },
+            "carId": {
+                "$oid": "65a000000000000000000008"
+            },
+            "startDate": {
+                "$date": "2024-01-20T00:00:00.000Z"
+            },
+            "endDate": {
+                "$date": "2024-01-22T00:00:00.000Z"
+            },
+            "totalPrice": 2200000,
+            "status": "completed"
+        },
+        {
+            "_id": {
+                "$oid": "65a000000000000000000011"
+            },
+            "userId": {
+                "$oid": "65a000000000000000000006"
+            },
+            "carId": {
+                "$oid": "65a000000000000000000003"
+            },
+            "startDate": {
+                "$date": "2024-03-01T00:00:00.000Z"
+            },
+            "endDate": {
+                "$date": "2024-03-02T00:00:00.000Z"
+            },
+            "totalPrice": 1200000,
+            "status": "cancelled"
+        }
+    ],
+    "contracts": [
+        {
+            "_id": {
+                "$oid": "65a000000000000000000005"
+            },
+            "bookingId": {
+                "$oid": "65a000000000000000000004"
+            },
+            "userId": {
+                "$oid": "65a000000000000000000002"
+            },
+            "carId": {
+                "$oid": "65a000000000000000000003"
+            },
+            "ownerId": {
+                "$oid": "65a000000000000000000001"
+            },
+            "contractDate": {
+                "$date": "2024-01-30T00:00:00.000Z"
+            },
+            "totalPrice": 2400000,
+            "status": "active"
+        },
+        {
+            "_id": {
+                "$oid": "65a000000000000000000012"
+            },
+            "bookingId": {
+                "$oid": "65a000000000000000000010"
+            },
+            "userId": {
+                "$oid": "65a000000000000000000002"
+            },
+            "carId": {
+                "$oid": "65a000000000000000000008"
+            },
+            "ownerId": {
+                "$oid": "65a000000000000000000001"
+            },
+            "contractDate": {
+                "$date": "2024-01-19T00:00:00.000Z"
+            },
+            "totalPrice": 2200000,
+            "status": "ended"
+        }
+    ]
+}

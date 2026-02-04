@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('../partials/head', { title: 'Available Cars - Car Rental' }) %>
+</head>
+
+<body>
+    <%- include('../partials/header') %>
+
+        <main class="container">
+            <div style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;">
+                <h1 style="font-size: 2rem;">Available Cars</h1>
+                <!-- Filter placeholder -->
+                <div>
+                    <select class="form-control" style="width: auto; display: inline-block;">
+                        <option>Sort by Price</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Grid -->
+            <div class="car-grid">
+                <!-- Example Static Card until backend data is wired -->
+                <% if (typeof cars !=='undefined' && cars.length> 0) { %>
+                    <% cars.forEach(car=> { %>
+                        <div class="card" style="padding: 0; overflow: hidden;">
+                            <img src="<%= car.images && car.images[0] ? car.images[0] : 'https://via.placeholder.com/400x250' %>"
+                                alt="<%= car.name %>" style="width: 100%; height: 200px; object-fit: cover;">
+                            <div style="padding: 1.5rem;">
+                                <h3 style="margin-bottom: 0.5rem;">
+                                    <%= car.name %>
+                                </h3>
+                                <p style="color: var(--secondary); margin-bottom: 1rem;"><i
+                                        class="fas fa-map-marker-alt"></i>
+                                    <%= car.location %>
+                                </p>
+                                <div
+                                    style="display: flex; justify-content: space-between; align-items: center; margin-top: auto;">
+                                    <span style="font-weight: 700; font-size: 1.25rem; color: var(--primary);">$<%=
+                                            car.pricePerDay %>/day</span>
+                                    <a href="/api/v1/cars/<%= car._id %>" class="btn btn-outline">Details</a>
+                                </div>
+                            </div>
+                        </div>
+                        <% }); %>
+                            <% } else { %>
+                                <!-- Static Placeholder for visuals -->
+                                <div class="card" style="padding: 0; overflow: hidden;">
+                                    <img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                                        alt="Car" style="width: 100%; height: 200px; object-fit: cover;">
+                                    <div style="padding: 1.5rem;">
+                                        <h3 style="margin-bottom: 0.5rem;">Toyota Camry</h3>
+                                        <p style="color: var(--secondary); margin-bottom: 1rem;">Hanoi</p>
+                                        <div
+                                            style="display: flex; justify-content: space-between; align-items: center; margin-top: auto;">
+                                            <span
+                                                style="font-weight: 700; font-size: 1.25rem; color: var(--primary);">$50/day</span>
+                                            <a href="#" class="btn btn-outline">Details</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card" style="padding: 0; overflow: hidden;">
+                                    <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                                        alt="Car" style="width: 100%; height: 200px; object-fit: cover;">
+                                    <div style="padding: 1.5rem;">
+                                        <h3 style="margin-bottom: 0.5rem;">Honda Civic</h3>
+                                        <p style="color: var(--secondary); margin-bottom: 1rem;">Ho Chi Minh City</p>
+                                        <div
+                                            style="display: flex; justify-content: space-between; align-items: center; margin-top: auto;">
+                                            <span
+                                                style="font-weight: 700; font-size: 1.25rem; color: var(--primary);">$60/day</span>
+                                            <a href="#" class="btn btn-outline">Details</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <% } %>
+            </div>
+        </main>
+
+        <%- include('../partials/footer') %>
+            <%- include('../partials/scripts') %>
+</body>
+
+</html>

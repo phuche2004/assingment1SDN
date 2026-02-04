@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('../partials/head', { title: title }) %>
+        <style>
+            .badge {
+                display: inline-block;
+                padding: 0.25rem 0.5rem;
+                border-radius: 0.25rem;
+                font-size: 0.85rem;
+                font-weight: 600;
+                text-transform: capitalize;
+            }
+
+            .badge-confirmed {
+                background-color: #dcfce7;
+                color: #166534;
+            }
+
+            .badge-cancelled {
+                background-color: #fee2e2;
+                color: #991b1b;
+            }
+
+            .badge-pending {
+                background-color: #f1f5f9;
+                color: #475569;
+            }
+        </style>
+</head>
+
+<body>
+    <%- include('../partials/header') %>
+
+        <main class="container">
+            <h1 style="margin-bottom: 2rem;">Owner Dashboard</h1>
+
+            <div style="margin-bottom: 3rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h2 style="font-size: 1.5rem;">My Fleet</h2>
+                    <a href="#" class="btn btn-primary">Add New Car</a>
+                </div>
+
+                <% if (typeof cars !=='undefined' && cars.length> 0) { %>
+                    <div class="car-grid">
+                        <% cars.forEach(car=> { %>
+                            <div class="card" style="padding: 0; overflow: hidden;">
+                                <img src="<%= car.images && car.images[0] ? car.images[0] : 'https://via.placeholder.com/400x250?text=No+Image' %>"
+                                    alt="<%= car.name %>" style="width: 100%; height: 200px; object-fit: cover;">
+                                <div style="padding: 1.5rem;">
+                                    <h3 style="margin-bottom: 0.5rem;">
+                                        <%= car.name || (car.brand + ' ' + car.model) %>
+                                    </h3>
+                                    <p style="color: var(--secondary); margin-bottom: 0.5rem;">Status: <span
+                                            style="font-weight: 600;">
+                                            <%= car.status %>
+                                        </span></p>
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <span style="font-weight: 700; color: var(--primary);">$<%= car.pricePerDay %>
+                                                /day</span>
+                                        <a href="/api/v1/cars/<%= car._id || car.id %>" class="btn btn-outline">View</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <% }); %>
+                    </div>
+                    <% } else { %>
+                        <p>You haven't listed any cars yet.</p>
+                        <% } %>
+            </div>
+
+            <div>
+                <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">Booking Requests</h2>
+                <% if (typeof bookings !=='undefined' && bookings.length> 0) { %>
+                    <div style="display: grid; gap: 1rem;">
+                        <% bookings.forEach(booking=> { %>
+                            <div class="card"
+                                style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                                <div>
+                                    <h4 style="margin-bottom: 0.25rem;">Booking #<%= (booking.id ||
+                                            booking._id).toString().substring(0, 8) %>...</h4>
+                                    <p style="font-size: 0.9rem; color: var(--secondary);">
+                                        Car: <%= booking.carId ? (booking.carId.brand + ' ' + booking.carId.model)
+                                            : 'Unknown Car' %> <br>
+                                            Dates: <%= new Date(booking.startDate).toLocaleDateString() %> - <%= new
+                                                    Date(booking.endDate).toLocaleDateString() %>
+                                    </p>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <span class="badge badge-<%= booking.status %>">
+                                        <%= booking.status %>
+                                    </span>
+
+                                    <% if (booking.status==='pending' ) { %>
+                                        <button onclick="updateBooking('<%= booking.id || booking._id %>', 'confirmed')"
+                                            class="btn btn-primary"
+                                            style="background-color: var(--success); border-color: var(--success); padding: 0.5rem;">Confirm</button>
+                                        <button onclick="updateBooking('<%= booking.id || booking._id %>', 'cancelled')"
+                                            class="btn btn-outline"
+                                            style="color: var(--danger); border-color: var(--danger); padding: 0.5rem;">Reject</button>
+                                        <% } %>
+                                </div>
+                            </div>
+                            <% }); %>
+                    </div>
+                    <% } else { %>
+                        <p>No booking requests found.</p>
+                        <% } %>
+            </div>
+        </main>
+
+        <script>
+            async function updateBooking(id, status) {
+                if (!confirm('Are you sure you want to ' + status + ' this booking?')) return;
+                try {
+                    const response = await fetch('/api/v1/booking/update', {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ id, status })
+                    });
+                    const data = await response.json();
+                    if (data.success) {
+                        location.reload();
+                    } else {
+                        alert('Error: ' + (data.message || data.error));
+                    }
+                } catch (err) {
+                    alert('An error occurred');
+                    console.error(err);
+                }
+            }
+        </script>
+
+        <%- include('../partials/footer') %>
+            <%- include('../partials/scripts') %>
+</body>
+
+</html>

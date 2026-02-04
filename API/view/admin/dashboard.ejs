@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('../partials/head', { title: 'Admin Dashboard - Car Rental' }) %>
+        <style>
+            .badge {
+                display: inline-block;
+                padding: 0.25rem 0.5rem;
+                border-radius: 0.25rem;
+                font-size: 0.85rem;
+                font-weight: 600;
+                text-transform: capitalize;
+            }
+
+            .badge-confirmed {
+                background-color: #dcfce7;
+                color: #166534;
+            }
+
+            .badge-cancelled {
+                background-color: #fee2e2;
+                color: #991b1b;
+            }
+
+            .badge-pending {
+                background-color: #f1f5f9;
+                color: #475569;
+            }
+        </style>
+</head>
+
+<body>
+    <%- include('../partials/header') %>
+
+        <main class="container">
+            <h1 style="margin-bottom: 2rem;">Admin Dashboard</h1>
+
+            <div class="card" style="margin-bottom: 2rem;">
+                <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">System Overview</h2>
+                <p>Welcome to the admin panel.</p>
+            </div>
+
+            <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">Recent Bookings</h2>
+            <% if (typeof bookings !=='undefined' && bookings.length> 0) { %>
+                <div style="overflow-x: auto;">
+                    <table
+                        style="width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border);">
+                        <thead>
+                            <tr style="background: var(--background); text-align: left;">
+                                <th style="padding: 1rem; border-bottom: 1px solid var(--border);">Booking ID</th>
+                                <th style="padding: 1rem; border-bottom: 1px solid var(--border);">Customer</th>
+                                <th style="padding: 1rem; border-bottom: 1px solid var(--border);">Car</th>
+                                <th style="padding: 1rem; border-bottom: 1px solid var(--border);">Dates</th>
+                                <th style="padding: 1rem; border-bottom: 1px solid var(--border);">Total</th>
+                                <th style="padding: 1rem; border-bottom: 1px solid var(--border);">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% bookings.forEach(booking=> { %>
+                                <tr>
+                                    <td style="padding: 1rem; border-bottom: 1px solid var(--border);"
+                                        title="<%= booking.id || booking._id %>">
+                                        #<%= (booking.id || booking._id) %>
+                                    </td>
+                                    <td style="padding: 1rem; border-bottom: 1px solid var(--border);">
+                                        <%= booking.customerName %>
+                                    </td>
+                                    <td style="padding: 1rem; border-bottom: 1px solid var(--border);">
+                                        <%= booking.carName %>
+                                    </td>
+                                    <td style="padding: 1rem; border-bottom: 1px solid var(--border);">
+                                        <%= new Date(booking.startDate).toLocaleDateString() %> - <%= new
+                                                Date(booking.endDate).toLocaleDateString() %>
+                                    </td>
+                                    <td
+                                        style="padding: 1rem; border-bottom: 1px solid var(--border); font-weight: 600;">
+                                        $<%= booking.totalPrice %>
+                                    </td>
+                                    <td style="padding: 1rem; border-bottom: 1px solid var(--border);">
+                                        <span class="badge badge-<%= booking.status %>">
+                                            <%= booking.status %>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+                <% } else { %>
+                    <p>No bookings found.</p>
+                    <% } %>
+        </main>
+
+        <main class="container">
+            <h2 style="font-size: 1.5rem; margin-bottom: 1rem; margin-top: 3rem;">User Management</h2>
+            <% if (typeof users !=='undefined' && users.length> 0) { %>
+                <div style="overflow-x: auto;">
+                    <table
+                        style="width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border);">
+                        <thead>
+                            <tr style="background: var(--background); text-align: left;">
+                                <th style="padding: 1rem; border-bottom: 1px solid var(--border);">Name</th>
+                                <th style="padding: 1rem; border-bottom: 1px solid var(--border);">Email</th>
+                                <th style="padding: 1rem; border-bottom: 1px solid var(--border);">Role</th>
+                                <th style="padding: 1rem; border-bottom: 1px solid var(--border);">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% users.forEach(user=> { %>
+                                <tr>
+                                    <td
+                                        style="padding: 1rem; border-bottom: 1px solid var(--border); font-weight: 500;">
+                                        <%= user.name %>
+                                    </td>
+                                    <td style="padding: 1rem; border-bottom: 1px solid var(--border);">
+                                        <%= user.email %>
+                                    </td>
+                                    <td
+                                        style="padding: 1rem; border-bottom: 1px solid var(--border); text-transform: capitalize;">
+                                        <%= user.role %>
+                                    </td>
+                                    <td style="padding: 1rem; border-bottom: 1px solid var(--border);">
+                                        <span
+                                            style="padding: 0.25rem 0.5rem; border-radius: 0.25rem; font-size: 0.85rem; background-color: #dcfce7; color: #166534;">
+                                            <%= user.status || 'active' %>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+                <% } else { %>
+                    <p>No users found.</p>
+                    <% } %>
+        </main>
+
+        <%- include('../partials/footer') %>
+            <%- include('../partials/scripts') %>
+</body>
+
+</html>

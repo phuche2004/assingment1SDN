@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('partials/head', { title: 'Home - Car Rental' }) %>
+</head>
+
+<body>
+    <%- include('partials/header') %>
+
+        <main>
+            <!-- Hero Section -->
+            <section
+                style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') center/cover; padding: 6rem 0; color: white; text-align: center; margin-bottom: 3rem;">
+                <div class="container">
+                    <h1 style="font-size: 3rem; margin-bottom: 1rem; font-weight: 800;">Find Your Perfect Drive</h1>
+                    <p style="font-size: 1.25rem; margin-bottom: 2rem; opacity: 0.9;">Premium cars at affordable prices.
+                        Book closely, drive freely.</p>
+                    <div style="display: flex; justify-content: center; gap: 1rem;">
+                        <a href="/api/v1/cars/list" class="btn btn-primary"
+                            style="font-size: 1.1rem; padding: 1rem 2rem;">Browse Cars</a>
+                        <a href="/api/v1/user/register" class="btn btn-outline"
+                            style="color: white; border-color: white; font-size: 1.1rem; padding: 1rem 2rem;">Sign Up
+                            Now</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features/Steps -->
+            <section class="container" style="margin-bottom: 4rem;">
+                <h2 style="text-align: center; margin-bottom: 3rem; font-size: 2rem; color: var(--text);">How It Works
+                </h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                    <div class="card" style="text-align: center; padding: 2rem;">
+                        <div style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;">1</div>
+                        <h3 style="margin-bottom: 0.5rem;">Choose a Car</h3>
+                        <p style="color: var(--secondary);">Browse our extensive fleet and find the perfect match.</p>
+                    </div>
+                    <div class="card" style="text-align: center; padding: 2rem;">
+                        <div style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;">2</div>
+                        <h3 style="margin-bottom: 0.5rem;">Book Online</h3>
+                        <p style="color: var(--secondary);">Select your dates and book instantly with ease.</p>
+                    </div>
+                    <div class="card" style="text-align: center; padding: 2rem;">
+                        <div style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;">3</div>
+                        <h3 style="margin-bottom: 0.5rem;">Pick Up & Drive</h3>
+                        <p style="color: var(--secondary);">Grab your keys and hit the road.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <%- include('partials/footer') %>
+            <%- include('partials/scripts') %>
+</body>
+
+</html>

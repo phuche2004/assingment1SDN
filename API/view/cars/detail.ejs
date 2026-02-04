@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('../partials/head', { title: (typeof car !=='undefined' ? car.name : 'Car Details' ) + ' - Car Rental'
+        }) %>
+</head>
+
+<body>
+    <%- include('../partials/header') %>
+
+        <main class="container">
+            <% if (typeof user !=='undefined' && user.role==='owner' ) { %>
+                <a href="/api/v1/cars/myCars" class="btn btn-outline" style="margin-bottom: 2rem;">&larr; Back to My
+                    Cars</a>
+                <% } else { %>
+                    <a href="/api/v1/cars/list" class="btn btn-outline" style="margin-bottom: 2rem;">&larr; Back to
+                        Listings</a>
+                    <% } %>
+
+                        <% if (typeof car !=='undefined' ) { %>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;">
+                                <!-- Image Gallery -->
+                                <div class="card" style="padding: 0; overflow: hidden;">
+                                    <img src="<%= car.images && car.images[0] ? car.images[0] : 'https://via.placeholder.com/600x400' %>"
+                                        alt="<%= car.name %>" style="width: 100%; height: auto; display: block;">
+                                </div>
+
+                                <!-- Info -->
+                                <div>
+                                    <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">
+                                        <%= car.name %>
+                                    </h1>
+                                    <p style="font-size: 1.25rem; color: var(--secondary); margin-bottom: 2rem;"><i
+                                            class="fas fa-map-marker-alt"></i>
+                                        <%= car.location %>
+                                    </p>
+
+                                    <div
+                                        style="background: var(--surface); border: 1px solid var(--border); padding: 1.5rem; border-radius: 0.75rem; margin-bottom: 2rem;">
+                                        <div
+                                            style="font-size: 2rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem;">
+                                            $<%= car.pricePerDay %> <span
+                                                    style="font-size: 1rem; color: var(--text); font-weight: 400;">/
+                                                    day</span>
+                                        </div>
+                                        <p style="color: var(--success); font-weight: 500;"><i
+                                                class="fas fa-check-circle"></i>
+                                            <%= car.status==='available' ? 'Available for Booking'
+                                                : 'Currently Unavailable' %>
+                                        </p>
+                                    </div>
+
+                                    <% const isOwnerOfThisCar=(typeof user !=='undefined' && user.role==='owner' &&
+                                        car.ownerId.toString()===user.id.toString()); %>
+
+                                        <% if (!isOwnerOfThisCar) { %>
+                                            <!-- Booking Form (Visible to Customer AND Owner who is not the owner of this car) -->
+                                            <div class="card">
+                                                <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">Book This Car</h2>
+                                                <form id="bookingForm" onsubmit="handleBooking(event)">
+                                                    <input type="hidden" name="carId" value="<%= car._id %>">
+                                                    <% if (typeof user !=='undefined' && user) { %>
+                                                        <input type="hidden" name="userId" value="<%= user.id %>">
+                                                        <% } %>
+                                                            <div class="form-group">
+                                                                <label class="form-label">Start Date</label>
+                                                                <input type="date" name="startDate" class="form-control"
+                                                                    required>
+                                                            </div>
+                                                            <div class="form-group">
+                                                                <label class="form-label">End Date</label>
+                                                                <input type="date" name="endDate" class="form-control"
+                                                                    required>
+                                                            </div>
+                                                            <button type="submit" class="btn btn-primary"
+                                                                style="width: 100%;" <%=car.status !=='available'
+                                                                ? 'disabled' : '' %>>Confirm Booking</button>
+                                                </form>
+                                            </div>
+                                            <% } else { %>
+                                                <div class="card"
+                                                    style="background-color: var(--surface); color: var(--secondary);">
+                                                    <h3 style="margin-bottom: 0.5rem;">This is your car</h3>
+                                                    <p>You cannot book your own vehicle.</p>
+                                                </div>
+                                                <% } %>
+                                </div>
+                            </div>
+                            <% } else { %>
+                                <div class="card">
+                                    <h2>Car Not Found</h2>
+                                    <p>Unable to load car details.</p>
+                                </div>
+                                <% } %>
+        </main>
+
+        <%- include('../partials/footer') %>
+            <%- include('../partials/scripts') %>
+
+                <script>
+                    async function handleBooking(event) {
+                        event.preventDefault();
+
+                        // Check if user is logged in (userId field existence)
+                        const form = event.target;
+                        const userIdInput = form.querySelector('input[name="userId"]');
+                        if (!userIdInput) {
+                            alert('Please login to book a car.');
+                            window.location.href = '/api/v1/user/login';
+                            return;
+                        }
+
+                        const formData = new FormData(form);
+                        const data = Object.fromEntries(formData.entries());
+
+                        try {
+                            const response = await fetch('/api/v1/booking', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json'
+                                },
+                                body: JSON.stringify(data)
+                            });
+
+                            const result = await response.json();
+
+                            if (response.ok) {
+                                alert('Booking Successful!');
+                                window.location.href = '/api/v1/user/profile';
+                            } else {
+                                alert('Booking Failed: ' + (result.message || 'Unknown error'));
+                            }
+                        } catch (error) {
+                            console.error('Error:', error);
+                            alert('An error occurred while processing your request.');
+                        }
+                    }
+                </script>
+</body>
+
+</html>

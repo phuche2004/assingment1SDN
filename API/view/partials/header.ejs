@@ -1,0 +1,34 @@
+<nav style="background-color: var(--surface); border-bottom: 1px solid var(--border); padding: 1rem 0;">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+        <a href="/" style="font-size: 1.5rem; font-weight: 700; color: var(--primary); text-decoration: none;">
+            CarRental
+        </a>
+        <ul style="list-style: none; display: flex; gap: 2rem; margin: 0;">
+            <li><a href="/" style="text-decoration: none; color: var(--text); font-weight: 500;">Home</a></li>
+            <li><a href="/api/v1/cars/list" style="text-decoration: none; color: var(--text); font-weight: 500;">Browse
+                    Cars</a></li>
+        </ul>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+            <% if (typeof user !=='undefined' && user) { %>
+                <span style="color: var(--secondary); margin-right: 0.5rem;">Hello, <%= user.role || 'User' %></span>
+                <% if (user.role==='admin' ) { %>
+                    <a href="/api/v1/admin/dashboard" class="btn btn-outline"
+                        style="padding: 0.5rem 1rem;">Dashboard</a>
+                    <% } else if (user.role==='owner' ) { %>
+                        <a href="/api/v1/cars/myCars" class="btn btn-outline" style="padding: 0.5rem 1rem;">My Cars</a>
+                        <a href="/api/v1/user/profile" class="btn btn-outline" style="padding: 0.5rem 1rem;">Profile</a>
+                        <% } else { %>
+                            <a href="/api/v1/user/profile" class="btn btn-outline"
+                                style="padding: 0.5rem 1rem;">Profile</a>
+                            <% } %>
+                                <a href="/api/v1/user/logout" class="btn btn-primary"
+                                    style="padding: 0.5rem 1rem; background-color: var(--danger);">Logout</a>
+                                <% } else { %>
+                                    <a href="/api/v1/user/login" class="btn btn-outline"
+                                        style="padding: 0.5rem 1rem;">Login</a>
+                                    <a href="/api/v1/user/register" class="btn btn-primary"
+                                        style="padding: 0.5rem 1rem;">Register</a>
+                                    <% } %>
+        </div>
+    </div>
+</nav>
