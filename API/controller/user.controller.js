@@ -26,18 +26,21 @@ class UserController {
         try {
             const { name, email, password, role, phone, address } = req.body;
             const user = await this.userService.register(name, email, password, role, phone, address);
-            return res.status(200).json(
-                {
-                    message: "Register success"
-                }
-            );
+            // return res.status(200).json(
+            //     {
+            //         message: "Register success"
+            //     }
+            // );
+            return res.redirect('/api/v1/user/login');
         } catch (error) {
-            return res.status(500).json(
-                {
-                    message: "Register failed",
-                    error: error.message
-                }
-            );
+            console.error(error);
+            // return res.status(500).json(
+            //     {
+            //         message: "Register failed",
+            //         error: error.message
+            //     }
+            // );
+            return res.render('register.ejs', { error: error.message });
         }
     }
     login = async (req, res) => {

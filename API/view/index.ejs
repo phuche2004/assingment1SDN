@@ -10,9 +10,24 @@
 
         <main>
             <!-- Hero Section -->
-            <section
-                style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') center/cover; padding: 6rem 0; color: white; text-align: center; margin-bottom: 3rem;">
-                <div class="container">
+            <!-- Hero Section (Carousel) -->
+            <section class="hero-carousel">
+                <!-- Slides -->
+                <div class="carousel-item active"
+                    style="background-image: url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');">
+                </div>
+                <div class="carousel-item"
+                    style="background-image: url('https://images.unsplash.com/photo-1583121274602-3e2820c69888?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');">
+                </div>
+                <div class="carousel-item"
+                    style="background-image: url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');">
+                </div>
+                <div class="carousel-item"
+                    style="background-image: url('https://images.unsplash.com/photo-1583121274602-3e2820c69888?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');">
+                </div>
+
+                <!-- Content Overlay -->
+                <div class="container hero-content">
                     <h1 style="font-size: 3rem; margin-bottom: 1rem; font-weight: 800;">Find Your Perfect Drive</h1>
                     <p style="font-size: 1.25rem; margin-bottom: 2rem; opacity: 0.9;">Premium cars at affordable prices.
                         Book closely, drive freely.</p>
@@ -25,6 +40,22 @@
                     </div>
                 </div>
             </section>
+
+            <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    const slides = document.querySelectorAll('.carousel-item');
+                    let currentSlide = 0;
+                    const slideInterval = 5000; // 5 seconds
+
+                    function nextSlide() {
+                        slides[currentSlide].classList.remove('active');
+                        currentSlide = (currentSlide + 1) % slides.length;
+                        slides[currentSlide].classList.add('active');
+                    }
+
+                    setInterval(nextSlide, slideInterval);
+                });
+            </script>
 
             <!-- Features/Steps -->
             <section class="container" style="margin-bottom: 4rem;">
